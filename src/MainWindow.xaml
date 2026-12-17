@@ -1,0 +1,257 @@
+﻿<Window x:Class="EzFlowEtabs.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="EzFlow  ·  Column End Offset"
+        Width="1520" Height="850" MinWidth="1120" MinHeight="620"
+        WindowStartupLocation="CenterOwner" ShowInTaskbar="False"
+        Background="#F2F5F7" FontFamily="Segoe UI" FontSize="12.5" Foreground="#1F2937"
+        UseLayoutRounding="True" TextOptions.TextFormattingMode="Display">
+
+    <Window.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/EzFlowEtabs;component/Theme.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+            <Style x:Key="FieldLabel" TargetType="TextBlock" BasedOn="{StaticResource ColHeader}">
+                <Setter Property="Margin" Value="0,11,0,4"/>
+            </Style>
+            <Style TargetType="RadioButton">
+                <Setter Property="Margin" Value="0,2"/>
+                <Setter Property="Cursor" Value="Hand"/>
+                <Setter Property="VerticalContentAlignment" Value="Center"/>
+            </Style>
+            <Style x:Key="Cell" TargetType="TextBlock">
+                <Setter Property="TextTrimming" Value="CharacterEllipsis"/>
+            </Style>
+        </ResourceDictionary>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- ===== Header ===== -->
+        <StackPanel>
+            <Border Background="White" Padding="22,12,24,12">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <Image x:Name="HeaderLogo" Width="48" Height="48" VerticalAlignment="Center" RenderOptions.BitmapScalingMode="HighQuality"/>
+                    <StackPanel Grid.Column="1" Margin="10,0,0,0" VerticalAlignment="Center">
+                        <TextBlock FontSize="23" FontWeight="Bold"><Run Text="Ez" Foreground="{StaticResource Accent}"/><Run Text="Flow" Foreground="{StaticResource Wave}"/></TextBlock>
+                        <TextBlock Text="B I M   A U T O M A T I O N" FontSize="8.5" FontWeight="SemiBold" Foreground="#8AA3AE" Margin="1,-3,0,0"/>
+                    </StackPanel>
+                    <Border Grid.Column="2" Margin="22,4,0,4" BorderBrush="{StaticResource Line}" BorderThickness="1,0,0,0" Padding="20,0,0,0">
+                        <DockPanel VerticalAlignment="Center">
+                            <!-- Tool icon: column with a shallow and a deep beam -->
+                            <Viewbox DockPanel.Dock="Left" Width="40" Height="40" Margin="0,0,12,0">
+                                <Canvas Width="40" Height="40">
+                                    <Rectangle Width="40" Height="40" RadiusX="8" RadiusY="8" Fill="{StaticResource Tint}"/>
+                                    <Rectangle Canvas.Left="15" Canvas.Top="7" Width="10" Height="27" Fill="{StaticResource Accent}"/>
+                                    <Rectangle Canvas.Left="4" Canvas.Top="7" Width="11" Height="6" Fill="{StaticResource Wave}"/>
+                                    <Rectangle Canvas.Left="25" Canvas.Top="7" Width="11" Height="11" Fill="{StaticResource Wave}"/>
+                                </Canvas>
+                            </Viewbox>
+                            <StackPanel VerticalAlignment="Center">
+                                <TextBlock Text="Column End Offset" FontSize="16" FontWeight="SemiBold" Foreground="{StaticResource Ink}"/>
+                                <TextBlock Style="{StaticResource Hint}" FontSize="12" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap">
+                                    <Run Text="Sets End Length Offsets and K factors from the beams and slabs at the top of each column."/>
+                                    <Run Text="  ·  Model:" Foreground="#9CA3AF"/>
+                                    <Run Text="{Binding ModelTitle, Mode=OneWay}" Foreground="#374151"/>
+                                    <Run Text="  ·  Code:" Foreground="#9CA3AF"/>
+                                    <Run Text="{Binding CodeText, Mode=OneWay}" Foreground="#374151"/>
+                                </TextBlock>
+                            </StackPanel>
+                        </DockPanel>
+                    </Border>
+                    <Border Grid.Column="3" Background="{StaticResource Tint}" CornerRadius="10" Padding="10,3" VerticalAlignment="Center" Margin="16,0,0,0">
+                        <TextBlock Text="v1.0" Foreground="{StaticResource Accent}" FontSize="11" FontWeight="SemiBold"/>
+                    </Border>
+                </Grid>
+            </Border>
+            <Rectangle Height="3">
+                <Rectangle.Fill>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                        <GradientStop Color="#1B556E" Offset="0"/>
+                        <GradientStop Color="#22B8CF" Offset="1"/>
+                    </LinearGradientBrush>
+                </Rectangle.Fill>
+            </Rectangle>
+        </StackPanel>
+
+        <!-- ===== Body ===== -->
+        <Grid Grid.Row="1" Margin="20,16,20,12">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="304"/>
+                <ColumnDefinition Width="16"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <Border Style="{StaticResource Card}">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" Margin="0,-4">
+                    <StackPanel Margin="0,4">
+                        <TextBlock Text="1  Columns" Style="{StaticResource SectionTitle}"/>
+                        <TextBlock Text="APPLY TO" Style="{StaticResource FieldLabel}"/>
+                        <RadioButton Content="Entire project" IsChecked="{Binding ScopeAll}"/>
+                        <RadioButton IsChecked="{Binding ScopeSelection}" IsEnabled="{Binding HasSelection}">
+                            <TextBlock><Run Text="Selected in ETABS"/><Run Text="{Binding SelectionHint, Mode=OneWay}" Foreground="#9CA3AF"/></TextBlock>
+                        </RadioButton>
+                        <TextBlock Text="STORY" Style="{StaticResource FieldLabel}"/>
+                        <ComboBox ItemsSource="{Binding StoryItems}" SelectedItem="{Binding Story}" MaxDropDownHeight="360"/>
+                        <TextBlock Text="{Binding SkippedText}" Style="{StaticResource Hint}" Margin="0,6,0,0" Visibility="{Binding SkippedVisibility}"/>
+
+                        <Border BorderBrush="#EEF0F3" BorderThickness="0,1,0,0" Margin="0,14,0,0" Padding="0,10,0,0">
+                            <StackPanel>
+                                <TextBlock Text="2  Cases" Style="{StaticResource SectionTitle}" Margin="0,0,0,4"/>
+                                <ItemsControl ItemsSource="{Binding Cases}">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <RadioButton GroupName="CaseFilter" IsChecked="{Binding IsChecked}" Margin="0,4">
+                                                <StackPanel Margin="2,0,0,0">
+                                                    <TextBlock><Run Text="{Binding Title, Mode=OneWay}" FontWeight="SemiBold"/><Run Text="{Binding CountText, Mode=OneWay}" Foreground="#6B7280"/></TextBlock>
+                                                    <TextBlock Text="{Binding Rule}" Style="{StaticResource Hint}" Width="226" HorizontalAlignment="Left"/>
+                                                </StackPanel>
+                                            </RadioButton>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </StackPanel>
+                        </Border>
+
+                        <Border BorderBrush="#EEF0F3" BorderThickness="0,1,0,0" Margin="0,12,0,0" Padding="0,10,0,0">
+                            <StackPanel>
+                                <TextBlock Text="3  Slab case" Style="{StaticResource SectionTitle}"/>
+                                <TextBlock Text="RIGID-ZONE FACTOR  (0 TO 1)" Style="{StaticResource FieldLabel}"/>
+                                <TextBox Width="80" HorizontalAlignment="Left" Text="{Binding RigidZoneText, UpdateSourceTrigger=PropertyChanged}" FontWeight="SemiBold"/>
+                                <TextBlock Style="{StaticResource Hint}" Margin="0,5,0,0"
+                                           Text="Share of the offset treated as rigid in the analysis. 0 = clear length only, no added stiffness."/>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </ScrollViewer>
+            </Border>
+
+            <Border Grid.Column="2" Style="{StaticResource Card}" Padding="0">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+                    <DockPanel Margin="16,12,16,10">
+                        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                            <Button Content="Select all" Style="{StaticResource LinkBtn}" Click="SelectAll_Click"/>
+                            <TextBlock Text="  ·  " Foreground="#C0C4CC"/>
+                            <Button Content="Clear" Style="{StaticResource LinkBtn}" Click="SelectNone_Click"/>
+                        </StackPanel>
+                        <TextBlock Style="{StaticResource SectionTitle}" VerticalAlignment="Center">
+                            <Run Text="4  Check the values"/><Run Text="{Binding FoundText, Mode=OneWay}" Foreground="#6B7280" FontWeight="Normal" FontSize="12"/>
+                        </TextBlock>
+                    </DockPanel>
+
+                    <DataGrid Grid.Row="1" ItemsSource="{Binding RowsView}" AutoGenerateColumns="False"
+                              HeadersVisibility="Column" GridLinesVisibility="Horizontal" HorizontalGridLinesBrush="#EEF0F3"
+                              BorderThickness="0,1,0,0" BorderBrush="#EEF0F3" Background="White" RowBackground="White"
+                              CanUserAddRows="False" CanUserDeleteRows="False" CanUserResizeRows="False" CanUserReorderColumns="False"
+                              SelectionMode="Extended" RowHeight="30" Margin="0,0,0,6">
+                        <DataGrid.ColumnHeaderStyle>
+                            <Style TargetType="DataGridColumnHeader">
+                                <Setter Property="Background" Value="#F8F9FB"/>
+                                <Setter Property="Foreground" Value="#6B7280"/>
+                                <Setter Property="FontSize" Value="11"/>
+                                <Setter Property="FontWeight" Value="SemiBold"/>
+                                <Setter Property="Padding" Value="8,0"/>
+                                <Setter Property="Height" Value="30"/>
+                                <Setter Property="BorderBrush" Value="#EEF0F3"/>
+                                <Setter Property="BorderThickness" Value="0,0,0,1"/>
+                            </Style>
+                        </DataGrid.ColumnHeaderStyle>
+                        <DataGrid.CellStyle>
+                            <Style TargetType="DataGridCell">
+                                <Setter Property="BorderThickness" Value="0"/>
+                                <Setter Property="Padding" Value="8,0"/>
+                                <Setter Property="Template">
+                                    <Setter.Value>
+                                        <ControlTemplate TargetType="DataGridCell">
+                                            <Border Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}">
+                                                <ContentPresenter VerticalAlignment="Center"/>
+                                            </Border>
+                                        </ControlTemplate>
+                                    </Setter.Value>
+                                </Setter>
+                                <Style.Triggers>
+                                    <Trigger Property="IsSelected" Value="True">
+                                        <Setter Property="Background" Value="#E3F4F7"/>
+                                        <Setter Property="Foreground" Value="#111827"/>
+                                    </Trigger>
+                                </Style.Triggers>
+                            </Style>
+                        </DataGrid.CellStyle>
+                        <DataGrid.Columns>
+                            <DataGridTemplateColumn Width="42" CanUserSort="False">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <CheckBox IsChecked="{Binding IsChecked, UpdateSourceTrigger=PropertyChanged}" IsEnabled="{Binding CanApply}" HorizontalAlignment="Center"/>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                            <DataGridTextColumn Header="STORY" Binding="{Binding Story}" Width="100" IsReadOnly="True" SortMemberPath="StoryIndex" ElementStyle="{StaticResource Cell}"/>
+                            <DataGridTextColumn Header="COLUMN" Binding="{Binding Label}" Width="78" IsReadOnly="True" FontWeight="SemiBold"/>
+                            <DataGridTextColumn Header="SECTION" Binding="{Binding Section}" Width="*" MinWidth="130" IsReadOnly="True" ElementStyle="{StaticResource Cell}"/>
+                            <DataGridTextColumn Header="HEIGHT" Binding="{Binding Height, StringFormat=0}" Width="70" IsReadOnly="True"/>
+                            <DataGridTemplateColumn Header="CASE" Width="134" SortMemberPath="CaseNumber">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <Border Background="{Binding PillBack}" CornerRadius="9" Padding="8,1" HorizontalAlignment="Left">
+                                            <TextBlock Text="{Binding CaseText}" Foreground="{Binding PillFore}" FontWeight="SemiBold" FontSize="11.5"/>
+                                        </Border>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                            <DataGridTextColumn Header="MAJOR" Binding="{Binding MajorText}" Width="98" IsReadOnly="True"/>
+                            <DataGridTextColumn Header="MINOR" Binding="{Binding MinorText}" Width="98" IsReadOnly="True"/>
+                            <DataGridTextColumn Header="END-J" Binding="{Binding OffsetText}" Width="68" IsReadOnly="True" FontWeight="SemiBold"/>
+                            <DataGridTextColumn Header="K MAJOR" Binding="{Binding KMajorText}" Width="82" IsReadOnly="True" FontWeight="SemiBold"/>
+                            <DataGridTextColumn Header="K MINOR" Binding="{Binding KMinorText}" Width="82" IsReadOnly="True" FontWeight="SemiBold"/>
+                            <DataGridTextColumn Header="NOW IN ETABS" Binding="{Binding CurrentText}" Width="158" IsReadOnly="True" Foreground="#6B7280" ElementStyle="{StaticResource Cell}"/>
+                            <DataGridTemplateColumn Header="NOTE" Width="1.4*" MinWidth="120" SortMemberPath="Note">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate><TextBlock Text="{Binding Note}" ToolTip="{Binding NoteTip}" TextTrimming="CharacterEllipsis" Foreground="#92600A"/></DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                        </DataGrid.Columns>
+                    </DataGrid>
+
+                    <TextBlock Grid.Row="1" Text="No columns match these filters" FontWeight="SemiBold" Foreground="#6B7280"
+                               HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="{Binding EmptyVisibility}"/>
+                </Grid>
+            </Border>
+        </Grid>
+
+        <!-- ===== Footer ===== -->
+        <Border Grid.Row="2" Background="White" BorderBrush="{StaticResource Line}" BorderThickness="0,1,0,0" Padding="24,12">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <DockPanel VerticalAlignment="Center" Margin="0,0,16,0">
+                    <Ellipse Width="8" Height="8" Fill="{Binding SummaryBrush}" Margin="0,0,8,0" VerticalAlignment="Center"/>
+                    <TextBlock Text="{Binding SummaryText}" TextWrapping="Wrap" VerticalAlignment="Center" Foreground="#374151"/>
+                </DockPanel>
+                <StackPanel Grid.Column="1" Orientation="Horizontal">
+                    <Button Content="Undo last run" Style="{StaticResource Btn}" Margin="0,0,10,0" IsEnabled="{Binding CanRestore}" Click="Restore_Click"
+                            ToolTip="Puts back the offsets and K factors the last run replaced in this model"/>
+                    <Button Content="Close" Style="{StaticResource Btn}" IsCancel="True" Margin="0,0,10,0" MinWidth="96"/>
+                    <Button Content="{Binding RunButtonText}" Style="{StaticResource PrimaryBtn}" MinWidth="180" IsEnabled="{Binding CanRun}" Click="Run_Click"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>

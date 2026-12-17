@@ -1,0 +1,15 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <LangVersion>latest</LangVersion>
+    <PlatformTarget>x64</PlatformTarget>
+    <RootNamespace>EzFlowEtabs.Tests</RootNamespace>
+    <AssemblyName>EzFlowEtabsTests</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\src\EzFlowEtabs.csproj" />
+    <Reference Include="ETABSv1"><HintPath>C:\Program Files\Computers and Structures\ETABS 21\ETABSv1.dll</HintPath></Reference>
+  </ItemGroup>
+</Project>
